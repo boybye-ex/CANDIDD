@@ -14,7 +14,7 @@ interface GalleryGridProps {
 }
 
 const MOBILE_QUERY = "(max-width: 639px)";
-const SET_ORDER = ["People", "Places", "Energy"] as const;
+const SET_ORDER = ["People", "Energy"] as const;
 
 function toScatterSets(
   images: PortfolioImage[],
