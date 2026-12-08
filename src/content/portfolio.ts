@@ -6,141 +6,14 @@ export interface PortfolioImage {
   year: number;
   width: number;
   height: number;
-  set: "People" | "Places" | "Energy";
+  set: "People" | "Energy";
 }
 
 /**
- * Local portfolio assets in /public/portfolio.
- * Drop your own JPGs with the same filenames (or update paths) when ready.
- *
- * Groups:
- * - People: 01, 02, 04, 06, 09, 11, 12
- * - Places: hero, 03, 05, 10
- * - Energy: 07, 08, 13, 14
- *
+ * Photographer's frames in /public/portfolio.
  * width/height must match the files (used for layout + Next image props).
  */
 export const portfolio: PortfolioImage[] = [
-  {
-    id: "hero",
-    src: "/portfolio/hero.jpg",
-    alt: "Crowd silhouettes under stage light at a live event",
-    title: "After Hours",
-    year: 2025,
-    width: 2400,
-    height: 1602,
-    set: "Places",
-  },
-  {
-    id: "01",
-    src: "/portfolio/01.jpg",
-    alt: "Friends laughing together outdoors in warm evening light",
-    title: "Golden Hour",
-    year: 2025,
-    width: 1600,
-    height: 900,
-    set: "People",
-  },
-  {
-    id: "02",
-    src: "/portfolio/02.jpg",
-    alt: "Couple embracing in soft window light",
-    title: "Quiet Frame",
-    year: 2024,
-    width: 1600,
-    height: 2400,
-    set: "People",
-  },
-  {
-    id: "03",
-    src: "/portfolio/03.jpg",
-    alt: "Sunlight breaking through mountain mist",
-    title: "Passage",
-    year: 2024,
-    width: 1600,
-    height: 1063,
-    set: "Places",
-  },
-  {
-    id: "04",
-    src: "/portfolio/04.jpg",
-    alt: "Portrait of a man looking slightly off camera",
-    title: "Still",
-    year: 2025,
-    width: 1600,
-    height: 2400,
-    set: "People",
-  },
-  {
-    id: "05",
-    src: "/portfolio/05.jpg",
-    alt: "City street at dusk with traffic light trails",
-    title: "Night Drive",
-    year: 2024,
-    width: 1600,
-    height: 1067,
-    set: "Places",
-  },
-  {
-    id: "06",
-    src: "/portfolio/06.jpg",
-    alt: "Close portrait of a woman with natural soft light",
-    title: "Soft Edge",
-    year: 2025,
-    width: 1600,
-    height: 2000,
-    set: "People",
-  },
-  {
-    id: "07",
-    src: "/portfolio/07.jpg",
-    alt: "People celebrating together with raised hands",
-    title: "Together",
-    year: 2024,
-    width: 1600,
-    height: 1067,
-    set: "Energy",
-  },
-  {
-    id: "08",
-    src: "/portfolio/08.jpg",
-    alt: "Concert crowd under dramatic stage lighting",
-    title: "Pulse",
-    year: 2025,
-    width: 1600,
-    height: 1067,
-    set: "Energy",
-  },
-  {
-    id: "09",
-    src: "/portfolio/09.jpg",
-    alt: "Woman with short hair looking toward the camera",
-    title: "Present",
-    year: 2024,
-    width: 1600,
-    height: 1067,
-    set: "People",
-  },
-  {
-    id: "10",
-    src: "/portfolio/10.jpg",
-    alt: "Mountain peaks above clouds at sunrise",
-    title: "Above",
-    year: 2024,
-    width: 1600,
-    height: 1067,
-    set: "Places",
-  },
-  {
-    id: "11",
-    src: "/portfolio/11.jpg",
-    alt: "Portrait of a woman smiling softly against a warm background",
-    title: "Warmth",
-    year: 2025,
-    width: 1600,
-    height: 2400,
-    set: "People",
-  },
   {
     id: "12",
     src: "/portfolio/12.jpg",
@@ -185,7 +58,7 @@ export const shootTypes = [
 
 export type ShootType = (typeof shootTypes)[number];
 
-export const portfolioSets = ["People", "Places", "Energy"] as const;
+export const portfolioSets = ["People", "Energy"] as const;
 
 export type PortfolioSet = (typeof portfolioSets)[number];
 

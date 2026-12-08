@@ -43,8 +43,6 @@ export function GallerySection({ images }: GallerySectionProps) {
     else itemRefs.current.delete(id);
   }, []);
 
-  const galleryImages = images.filter((image) => image.id !== "hero");
-
   return (
     <>
       <section
@@ -64,7 +62,7 @@ export function GallerySection({ images }: GallerySectionProps) {
           </p>
 
           <ul className="mt-10 columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3 lg:gap-6">
-            {galleryImages.map((image, index) => {
+            {images.map((image, index) => {
               const isVisible = visibleIds.has(image.id);
               return (
                 <li
