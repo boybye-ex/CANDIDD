@@ -1,6 +1,6 @@
 # Spec: Inquiry receipt — V1
 
-Status: proposed
+Status: approved
 
 ## Objective
 

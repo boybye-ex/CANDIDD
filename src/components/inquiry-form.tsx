@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions/inquiry";
+import { inquiryReceipt } from "@/lib/inquiry-receipt";
 import {
   getImageById,
   portfolioSets,
@@ -21,6 +22,9 @@ export function InquiryForm() {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [receipt, setReceipt] = useState<{ summary: string; email: string } | null>(
+    null,
+  );
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
@@ -61,6 +65,7 @@ export function InquiryForm() {
 
     startTransition(async () => {
       setStatus("idle");
+      setReceipt(null);
       setErrorMessage("");
       setFieldErrors({});
 
@@ -83,9 +88,19 @@ export function InquiryForm() {
         return;
       }
 
+      setReceipt(
+        inquiryReceipt({
+          shootType,
+          frameTitle: referenceTitle,
+          email: String(formData.get("email") ?? ""),
+        }),
+      );
       setStatus("success");
       form.reset();
       setShootType("Portrait");
+      setReferenceTitle("");
+      setReferenceSet("");
+      setReferenceId("");
     });
   }
 
@@ -93,13 +108,22 @@ export function InquiryForm() {
     return (
       <div className="rounded-sm border border-border bg-bg-elevated/60 px-5 py-8 sm:px-6">
         <p className="font-display text-3xl tracking-wide text-fg">Sent.</p>
+        {receipt ? (
+          <div className="mt-4 space-y-1 text-sm text-fg">
+            <p>{receipt.summary}</p>
+            <p>{receipt.email}</p>
+          </div>
+        ) : null}
         <p className="mt-3 max-w-md text-sm text-fg-muted">
           Thanks — I’ll reply soon. Keep an eye on your inbox.
         </p>
         <button
           type="button"
           className="mt-6 text-sm text-accent transition-opacity hover:opacity-80"
-          onClick={() => setStatus("idle")}
+          onClick={() => {
+            setReceipt(null);
+            setStatus("idle");
+          }}
         >
           Send another
         </button>
