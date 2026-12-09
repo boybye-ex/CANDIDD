@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions/inquiry";
+import { inquiryReceipt } from "@/lib/inquiry-receipt";
 import {
   getImageById,
   portfolioSets,
@@ -21,6 +22,9 @@ export function InquiryForm() {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [receipt, setReceipt] = useState<{ summary: string; email: string } | null>(
+    null,
+  );
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
@@ -61,6 +65,7 @@ export function InquiryForm() {
 
     startTransition(async () => {
       setStatus("idle");
+      setReceipt(null);
       setErrorMessage("");
       setFieldErrors({});
 
@@ -83,23 +88,46 @@ export function InquiryForm() {
         return;
       }
 
+      setReceipt(
+        inquiryReceipt({
+          shootType,
+          frameTitle: referenceTitle,
+          email: String(formData.get("email") ?? ""),
+        }),
+      );
       setStatus("success");
       form.reset();
       setShootType("Portrait");
+      setReferenceTitle("");
+      setReferenceSet("");
+      setReferenceId("");
     });
   }
 
   if (status === "success") {
     return (
-      <div className="rounded-sm border border-border bg-bg-elevated/60 px-5 py-8 sm:px-6">
+      <div
+        className="space-y-4 rounded-sm border border-border bg-bg-elevated/60 px-5 py-8 sm:px-6"
+        role="status"
+        aria-live="polite"
+      >
         <p className="font-display text-3xl tracking-wide text-fg">Sent.</p>
-        <p className="mt-3 max-w-md text-sm text-fg-muted">
+        {receipt ? (
+          <div className="space-y-1">
+            <p className="text-lg tracking-wide text-fg">{receipt.summary}</p>
+            <p className="break-all text-sm text-fg-muted">{receipt.email}</p>
+          </div>
+        ) : null}
+        <p className="max-w-md text-sm leading-relaxed text-fg-muted">
           Thanks — I’ll reply soon. Keep an eye on your inbox.
         </p>
         <button
           type="button"
-          className="mt-6 text-sm text-accent transition-opacity hover:opacity-80"
-          onClick={() => setStatus("idle")}
+          className="inline-flex min-h-11 items-center text-sm text-accent transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+          onClick={() => {
+            setReceipt(null);
+            setStatus("idle");
+          }}
         >
           Send another
         </button>
