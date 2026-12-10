@@ -93,7 +93,7 @@ export function Lightbox({
       onClick={onClose}
     >
       <div
-        className="animate-lightbox-in relative flex max-h-full w-full max-w-6xl flex-col gap-4"
+        className="animate-lightbox-in relative flex max-h-full w-full max-w-6xl flex-col gap-4 overflow-y-auto"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -112,21 +112,21 @@ export function Lightbox({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="rounded-sm px-3 py-2 text-sm text-fg-muted transition-colors hover:text-fg"
+            className="inline-flex min-h-11 items-center rounded-sm px-3 text-sm text-fg-muted transition-colors hover:text-fg"
             aria-label="Close lightbox"
           >
             Close
           </button>
         </div>
 
-        <div className="relative mx-auto flex max-h-[70svh] w-full items-center justify-center">
+        <div className="relative mx-auto flex w-full shrink-0 items-center justify-center">
           <Image
             key={current.id}
             src={current.src}
             alt={current.alt}
             width={current.width}
             height={current.height}
-            className="max-h-[70svh] w-auto max-w-full object-contain"
+            className="h-auto max-h-[65svh] w-auto max-w-full object-contain"
             sizes="(max-width: 1280px) 100vw, 1152px"
             priority
           />
@@ -136,7 +136,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={goPrev}
-            className="text-sm tracking-wide text-fg-muted transition-colors hover:text-accent"
+            className="inline-flex min-h-11 items-center text-sm tracking-wide text-fg-muted transition-colors hover:text-accent"
             aria-label="Previous image"
           >
             ← Prev
@@ -147,7 +147,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={goNext}
-            className="text-sm tracking-wide text-fg-muted transition-colors hover:text-accent"
+            className="inline-flex min-h-11 items-center text-sm tracking-wide text-fg-muted transition-colors hover:text-accent"
             aria-label="Next image"
           >
             Next →
