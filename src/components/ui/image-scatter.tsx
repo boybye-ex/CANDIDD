@@ -84,7 +84,7 @@ export function ImageScatter({
       };
     }
 
-    let viewport = {
+    const viewport = {
       centerX: containerRef.current.clientWidth / 2,
       centerY:
         containerRef.current.clientWidth < 640
@@ -93,7 +93,7 @@ export function ImageScatter({
       ...getScatterRange(),
     };
 
-    let state = {
+    const state = {
       activeCards: [] as ScatterCard[],
       currentSection: 0,
       isAnimating: false,
